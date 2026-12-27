@@ -39,6 +39,14 @@ const ISSUES = [
 const PILLARS = [
   {
     code: "01",
+    tag: "Stabilize",
+    glyph: "stabilize",
+    title: "Stable, then better",
+    body: "We stabilize problematic systems, cure defects, implement solutions and create a culture of continuous improvement.",
+    focus: ["Remediation", "Process fixes", "Monthly cadence"],
+  },
+  {
+    code: "02",
     tag: "Scale",
     glyph: "scale",
     title: "Built to scale",
@@ -46,20 +54,12 @@ const PILLARS = [
     focus: ["ERP architecture", "Close & controls", "FP&A"],
   },
   {
-    code: "02",
+    code: "03",
     tag: "Exit",
     glyph: "exit",
     title: "Ready for due diligence",
     body: "We help founders and entrepreneurs build due diligence-ready systems for a clean exit valuation.",
     focus: ["Reconciled books", "Audit trail", "Investor reporting"],
-  },
-  {
-    code: "03",
-    tag: "Stabilize",
-    glyph: "stabilize",
-    title: "Stable, then better",
-    body: "We stabilize problematic systems, cure defects, implement solutions and create a culture of continuous improvement.",
-    focus: ["Remediation", "Process fixes", "Monthly cadence"],
   },
 ];
 
@@ -433,11 +433,12 @@ export default function Home() {
             <Rule>01 · What we do</Rule>
             <div className="ak-hero-head">
               <h1 className="ak-h1" data-reveal="lines">
-                <Line>Scale. Exit. Stabilize.</Line>
+                <Line>Stabilize, scale, then exit.</Line>
               </h1>
               <p className="ak-lead" data-reveal="" style={{ "--i": 2 }}>
-                We&apos;re an embedded finance and ERP team for founders and finance leaders across Asia-Pacific. We
-                build the finance systems your next stage depends on, then stay to run them with you.
+                Your trusted partner for finance systems that scale. For founders and finance leaders across
+                Asia-Pacific, we steady the books, build for growth and get you ready for exit, then stay to run it
+                with you.
               </p>
             </div>
             <ol className="ak-pillars">
@@ -464,7 +465,7 @@ export default function Home() {
             </ol>
             <div className="ak-ctas" data-reveal="" style={{ "--i": 6 }}>
               <TextLink href="#problem" down>
-                What the consultants left behind
+                What stops founders from scaling?
               </TextLink>
             </div>
           </div>
@@ -473,7 +474,7 @@ export default function Home() {
         {/* ============================ 02 PROBLEM ============================ */}
         <section className="ak-chapter ak-dark ak-circuit ak-problem" id="problem" data-surface="dark">
           <div className="ak-shell">
-            <Rule>02 · The problem</Rule>
+            <Rule>02 · What stops founders from scaling?</Rule>
             <div className="ak-hero-grid">
               <div className="ak-hero-copy">
                 <h2 className="ak-h2" data-reveal="lines">
@@ -486,7 +487,8 @@ export default function Home() {
                 </p>
                 <p className="ak-body ak-body--dark" data-reveal="" style={{ "--i": 3 }}>
                   Each consultant delivered a diagnosis and a deck. Nobody stayed to fix the ledger, so the defects
-                  stayed in your finance system, and in every number it produces.
+                  stayed in your finance system, and in every number it produces. You can&apos;t scale on books you
+                  can&apos;t trust.
                 </p>
                 <div className="ak-ctas" data-reveal="" style={{ "--i": 4 }}>
                   <TextLink href="#shift" down>

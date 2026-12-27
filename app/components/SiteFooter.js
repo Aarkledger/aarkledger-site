@@ -45,7 +45,7 @@ export default function SiteFooter({ logoSrc, email, corpEmail, phone, phoneTel,
         </div>
         <div className="ak-footer-bottom">
           <span suppressHydrationWarning>© {new Date().getFullYear()} Aarkledger. All rights reserved.</span>
-          <span>Embedded finance &amp; ERP team · Est. 2015 · Engagements by signed contract</span>
+          <span>Your trusted partner for finance systems that scale · Est. 2015 · Engagements by signed contract</span>
           <span className="ak-footer-fine">
             SAP S/4HANA, Oracle NetSuite and Microsoft Dynamics 365 Business Central are trademarks of their respective
             owners.
