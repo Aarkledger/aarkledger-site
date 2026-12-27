@@ -27,6 +27,58 @@ import { onProgress, prefersReducedMotion, useStoryEngine } from "./components/u
 /* Copy                                                                 */
 /* ------------------------------------------------------------------ */
 
+// Structured data (schema.org) for search engines, built only from facts stated on this page.
+const ORG_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://aarkledger.com/#organization",
+  name: "Aarkledger",
+  url: "https://aarkledger.com",
+  description:
+    "Experienced finance operators for founders and finance leaders across Asia-Pacific: accounting, tax and compliance, FP&A, payroll, corporate and legal compliance, ERP systems and data management.",
+  email: CORP_EMAIL,
+  telephone: PHONE_TEL,
+  sameAs: [LINKEDIN],
+  areaServed: "Asia-Pacific",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: EMAIL,
+      telephone: PHONE_TEL,
+      areaServed: "Asia-Pacific",
+    },
+  ],
+  knowsAbout: [
+    "SAP S/4HANA",
+    "Oracle NetSuite",
+    "Microsoft Dynamics 365 Business Central",
+    "QuickBooks Online",
+    "Xero",
+    "Zoho Books",
+    "Sage",
+    "Odoo",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Finance services",
+    itemListElement: [
+      "Bookkeeping and reconciliation",
+      "Tax preparation and compliance",
+      "Financial reporting",
+      "Payroll and statutory remittances",
+      "FP&A: budgets, cash-flow forecasts and budget-vs-actual reporting",
+      "Corporate and legal compliance",
+      "ERP implementation, migration, training and maintenance",
+      "Data management",
+      "Audit preparation support",
+    ].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, provider: { "@id": "https://aarkledger.com/#organization" } },
+    })),
+  },
+};
+
 const ISSUES = [
   "Bank reconciliation: unexplained variance",
   "Intercompany balances: won't eliminate",
@@ -422,6 +474,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
       <SiteHeader logoSrc={LOGO_SRC} email={EMAIL} phone={PHONE} phoneTel={PHONE_TEL} />
 
       <main id="top">

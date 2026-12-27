@@ -8,6 +8,9 @@ const PHONE = "+63 928 285 7646";
 const PHONE_TEL = "+639282857646";
 const LINKEDIN = "https://www.linkedin.com/company/aarkledger-accounting/";
 
+const SHARE_ALT =
+  "Aarkledger: the trusted partner for finance systems that scale. Accounting, tax and compliance, FP&A, payroll and ERP.";
+
 export const metadata = {
   title: "Privacy Notice | Aarkledger",
   description:
@@ -20,6 +23,15 @@ export const metadata = {
     url: "https://aarkledger.com/privacy",
     siteName: "Aarkledger",
     type: "website",
+    // A page-level openGraph replaces the root one, so the share image is named here too.
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: SHARE_ALT }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Notice | Aarkledger",
+    description:
+      "No cookies, no analytics, no tracking. How Aarkledger handles what you send, and how to have it deleted.",
+    images: [{ url: "/twitter-image.jpg", alt: SHARE_ALT }],
   },
 };
 
