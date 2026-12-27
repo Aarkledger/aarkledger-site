@@ -5,10 +5,10 @@ import { ArrowRight } from "./icons";
 import { observe } from "./useStoryEngine";
 
 const CHAPTERS = [
-  ["what-we-do", "01", "What we do"],
+  ["services", "01", "Services"],
   ["problem", "02", "The problem"],
   ["shift", "03", "Why operators"],
-  ["team", "04", "Our team"],
+  ["team", "04", "The team"],
   ["expertise", "05", "Expertise"],
   ["model", "06", "How it works"],
   ["packages", "07", "Packages"],
@@ -42,7 +42,7 @@ export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
 
   /* sticky mobile CTA visibility */
   useEffect(() => {
-    const hero = document.getElementById("what-we-do");
+    const hero = document.getElementById("services");
     const contact = document.getElementById("contact");
     const offs = [];
     if (hero)
@@ -103,7 +103,7 @@ export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
     <>
       {/* Without JS the menu sheet cannot open, so hide its toggle. */}
       <noscript dangerouslySetInnerHTML={{ __html: "<style>.ak-menu-btn{display:none!important}</style>" }} />
-      <a className="ak-skip" href="#what-we-do">
+      <a className="ak-skip" href="#services">
         Skip to content
       </a>
       <header className="ak-header">
@@ -113,7 +113,7 @@ export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
           </a>
           <nav className="ak-nav" aria-label="Primary">
             <a href="#shift" className="ak-link">Why operators</a>
-            <a href="#team" className="ak-link">Our team</a>
+            <a href="#team" className="ak-link">The team</a>
             <a href="#expertise" className="ak-link">Expertise</a>
             <a href="#packages" className="ak-link">Packages</a>
             <a href="/deadlines" className="ak-link">
@@ -195,7 +195,7 @@ export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
           aria-hidden={!showCta}
           tabIndex={showCta ? 0 : -1}
         >
-          Tell us what&apos;s still broken <ArrowRight size={16} />
+          Tell Aarkledger what&apos;s still broken <ArrowRight size={16} />
         </a>
       </nav>
     </>

@@ -966,6 +966,16 @@ html[data-head-surface="light"] .ak-header {
   transform: none;
 }
 
+/* keep the label on one line on the narrowest phones */
+@media (max-width: 359px) {
+  .ak-sticky-cta {
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+
 @media (min-width: 900px) {
   .ak-sticky-cta {
     display: none;
@@ -3482,6 +3492,17 @@ html.ak-motion .ak-meter[data-in] .ak-seg--on {
 .ak-fit {
   width: fit-content;
   max-width: 100%;
+}
+
+/* The contact headline may run wider than the 840px text column, so it stays
+   on one line where the shell allows and its double underline matches it. */
+.ak-head--7 > .ak-fit {
+  width: max-content;
+  max-width: min(1160px, calc(100vw - 2 * clamp(16px, 4vw, 40px)));
+}
+
+.ak-head--7 > .ak-fit > .ak-h2 {
+  max-width: none;
 }
 
 .ak-contact-grid {
