@@ -42,7 +42,7 @@ const PILLARS = [
     tag: "Stabilize",
     glyph: "stabilize",
     title: "Stable, then better",
-    body: "We stabilize problematic systems, cure defects, implement solutions and create a culture of continuous improvement.",
+    body: "Problematic systems stabilized, defects cured and solutions implemented, with a culture of continuous improvement that lasts.",
     focus: ["Remediation", "Process fixes", "Monthly cadence"],
   },
   {
@@ -50,7 +50,7 @@ const PILLARS = [
     tag: "Scale",
     glyph: "scale",
     title: "Built to scale",
-    body: "We build finance systems for ambitious business models that scale exponentially.",
+    body: "Finance systems built for ambitious business models that scale exponentially.",
     focus: ["ERP architecture", "Close & controls", "FP&A"],
   },
   {
@@ -58,7 +58,7 @@ const PILLARS = [
     tag: "Exit",
     glyph: "exit",
     title: "Ready for due diligence",
-    body: "We help founders and entrepreneurs build due diligence-ready systems for a clean exit valuation.",
+    body: "Due diligence-ready systems that give founders and entrepreneurs a clean exit valuation.",
     focus: ["Reconciled books", "Audit trail", "Investor reporting"],
   },
 ];
@@ -76,27 +76,27 @@ const FUNCTIONS = [
 const PROOF = [
   ["2015", "Established. A decade-plus in accounting and finance."],
   ["IB + PE", "Led by finance professionals with investment banking and private equity experience."],
-  ["3 leading ERPs", "We implement, migrate and maintain SAP S/4HANA, Oracle NetSuite and Microsoft Dynamics 365 Business Central, and run the finance operations built on them."],
-  ["Asia-Pacific", "We serve start-ups, SMEs and large-\u2060scale enterprises across the region."],
+  ["3 leading ERPs", "Implementation, migration and maintenance on SAP S/4HANA, Oracle NetSuite and Microsoft Dynamics 365 Business Central, plus the finance operations built on them."],
+  ["Asia-Pacific", "Serving start-ups, SMEs and large-\u2060scale enterprises across the region."],
 ];
 
 const ERPS = [
   {
     code: "ERP-01",
     name: "SAP S/4HANA",
-    body: "We implement, maintain and run finance on SAP S/4HANA for enterprises and groups with complex structures and high transaction volumes, where one system has to carry many entities and a demanding close.",
+    body: "Implementation, maintenance and day-to-day finance on SAP S/4HANA for enterprises and groups with complex structures and high transaction volumes, where one system has to carry many entities and a demanding close.",
     work: ["Multi-entity structures", "Group consolidation", "Post-go-live health checks"],
   },
   {
     code: "ERP-02",
     name: "Oracle NetSuite",
-    body: "We set up, scale and support NetSuite for high-growth companies adding entities, subsidiaries and revenue streams, often moving up from entry-level accounting software.",
+    body: "Set-up, scaling and support on NetSuite for high-growth companies adding entities, subsidiaries and revenue streams, often moving up from entry-level accounting software.",
     work: ["Subsidiary set-up and roll-ups", "Migration from entry-level software", "Configuration as you scale"],
   },
   {
     code: "ERP-03",
     name: "Microsoft Dynamics 365 Business Central",
-    body: "We move SMEs and mid-market businesses onto Business Central when they outgrow their accounting software, then train their people to run it and keep it healthy.",
+    body: "Migration onto Business Central for SMEs and mid-market businesses outgrowing their accounting software, with training so their people can run it and regular checks to keep it healthy.",
     work: ["Migration from QuickBooks Online or Xero", "User training", "Regular health checks"],
   },
 ];
@@ -107,18 +107,18 @@ const ALSO = ["QuickBooks Online", "Xero", "Zoho Books", "Sage", "Odoo"];
 const SPECIALISMS = [
   ["Complex business models", "Multi-entity groups and multiple revenue streams, consolidated into statements that tie out."],
   ["Fragmented data", "Numbers spread across banks, platforms and spreadsheets, reconciled into one set you can defend."],
-  ["Stalled ERP projects", "Implementations that went live but never settled, and migrations that left the data worse than before. We diagnose, repair and stay to maintain."],
+  ["Stalled ERP projects", "Implementations that went live but never settled, and migrations that left the data worse than before. Diagnosed, repaired and maintained from then on."],
   ["Investor-grade reporting", "Reporting shaped by investment banking and private equity experience, built the way boards, investors and lenders read it."],
   ["Indirect tax across jurisdictions", "VAT, GST and sales tax, prepared and reconciled for businesses operating across Asia-Pacific."],
   ["Audit readiness", "Schedules and working papers prepared for your external auditor, so year-end is a review, not a rescue."],
 ];
 
 const STEPS = [
-  ["01", "Diagnose", "We start in your ledgers, not a workshop: reconciliations, systems, filings and reporting. You get a plain account of what's broken, what's at risk and what to fix first."],
-  ["02", "Scope and sign", "We agree a defined scope and the package or project that fits, set out in a signed contract before any work starts."],
-  ["03", "Embed", "Our team joins your systems, channels and calendar, and takes ownership of the work in scope and the deadlines that come with it."],
-  ["04", "Stabilize", "We clear the backlog, close the compliance gaps and bring reconciliations to the point where the numbers can be trusted again."],
-  ["05", "Run and improve", "Every month we reconcile, close, report, file and forecast. Then we look at what to automate, simplify or rebuild next, including your ERP."],
+  ["01", "Diagnose", "Every engagement starts in your ledgers, not a workshop: reconciliations, systems, filings and reporting. You get a plain account of what's broken, what's at risk and what to fix first."],
+  ["02", "Scope and sign", "A defined scope and the package or project that fits, agreed in a signed contract before any work starts."],
+  ["03", "Embed", "The Aarkledger team joins your systems, channels and calendar, and takes ownership of the work in scope and the deadlines that come with it."],
+  ["04", "Stabilize", "The backlog cleared, compliance gaps closed and reconciliations brought to the point where the numbers can be trusted again."],
+  ["05", "Run and improve", "Every month the books are reconciled, closed, reported, filed and forecast. Then comes the next improvement: what to automate, simplify or rebuild, including your ERP."],
 ];
 
 const PACKAGES = [
@@ -152,7 +152,7 @@ const PACKAGES = [
       "Payroll and statutory remittances",
       "Bank, subsidiary and multi-account reconciliation",
       "Budgets, 12-month cash-flow forecasts and budget-vs-actual reporting",
-      "Room to experiment: new entities, markets, pricing or tools modeled with us before you commit",
+      "Room to experiment: new entities, markets, pricing or tools modeled with your finance team before you commit",
       "Regular management reporting and review with your Finance Business Partner",
       "Corporate & legal compliance, ERP and data work brought in as needs arise",
     ],
@@ -179,10 +179,10 @@ const PACKAGES = [
 ];
 
 const FAQ = [
-  ["Will you replace our existing finance staff?", "Only if that's what you want. We can run the whole function or work alongside the people you already have, and the split of responsibilities is set out in the contract."],
-  ["We already have an ERP. Do we have to switch?", "No. We work in the system you run today, whether that's SAP S/4HANA, Oracle NetSuite, Microsoft Dynamics 365 Business Central, QuickBooks Online, Xero, Zoho Books, Sage or Odoo. We'll only recommend a change if the system itself is what's holding you back."],
+  ["Will you replace our existing finance staff?", "Only if that's what you want. Aarkledger can run the whole function or work alongside the people you already have, and the split of responsibilities is set out in the contract."],
+  ["We already have an ERP. Do we have to switch?", "No. Aarkledger works in the system you run today, whether that's SAP S/4HANA, Oracle NetSuite, Microsoft Dynamics 365 Business Central, QuickBooks Online, Xero, Zoho Books, Sage or Odoo. A change is only recommended if the system itself is what's holding you back."],
   ["Can we start small?", "Yes. Start with Standard, or with a single project billed 50% upfront and 50% on completion, and widen the scope when you're ready."],
-  ["How is pricing set?", "Every package is quoted to your transaction volume, number of entities and systems. Tell us what you need and we'll come back with a scoped proposal."],
+  ["How is pricing set?", "Every package is quoted to your transaction volume, number of entities and systems. Share what you need and a scoped proposal follows."],
 ];
 
 const PROJECTS = [
@@ -426,19 +426,18 @@ export default function Home() {
 
       <main id="top">
         {/* ============================ 01 WHAT WE DO ============================ */}
-        <section className="ak-chapter ak-dark ak-hero" id="what-we-do" data-surface="dark" data-progress="0,0.07">
+        <section className="ak-chapter ak-dark ak-hero" id="services" data-surface="dark" data-progress="0,0.07">
           <EntropyField />
           <div className="ak-hero-vignette" aria-hidden="true" />
           <div className="ak-shell ak-hero-in">
-            <Rule>01 · What we do</Rule>
+            <Rule>01 · Services</Rule>
             <div className="ak-hero-head">
               <h1 className="ak-h1" data-reveal="lines">
                 <Line>Stabilize, scale, then exit.</Line>
               </h1>
               <p className="ak-lead" data-reveal="" style={{ "--i": 2 }}>
-                We&apos;re experienced finance operators working with founders and finance leaders across
-                Asia-Pacific. We work inside your business, in your systems and to your deadlines, and we answer for
-                the numbers every month.
+                Experienced finance operators for founders and finance leaders across Asia-Pacific. Aarkledger works
+                inside your business, in your systems and to your deadlines, and answers for the numbers every month.
               </p>
             </div>
             <ol className="ak-pillars">
@@ -551,18 +550,18 @@ export default function Home() {
         {/* ============================ 04 TEAM ============================ */}
         <section className="ak-chapter ak-dark ak-circuit" id="team" data-surface="dark">
           <div className="ak-shell">
-            <Rule>04 · Our team</Rule>
+            <Rule>04 · The team</Rule>
             <div className="ak-head ak-head--7">
               <h2 className="ak-h2" data-reveal="lines">
                 <Line>Meet Aarkledger:</Line> <Line>the finance team that</Line> <Line>works from the inside.</Line>
               </h2>
               <p className="ak-lead" data-reveal="">
-                On paper, we&apos;re a boutique financial consultancy and ERP solutions advisory. In practice, we work like
-                your in-house finance team.
+                On paper, Aarkledger is a boutique financial consultancy and ERP solutions advisory. In practice, it works
+                like your in-house finance team.
               </p>
               <p className="ak-body ak-body--dark" data-reveal="">
-                We work in your systems, to your calendar and against your deadlines, accountable for outcomes alongside
-                you. One team covers the whole function, from the ledger to the ERP, so nothing falls between providers.
+                In your systems, to your calendar and against your deadlines, accountable for outcomes alongside you.
+                One team covers the whole function, from the ledger to the ERP, so nothing falls between providers.
               </p>
             </div>
 
@@ -613,7 +612,7 @@ export default function Home() {
             </div>
 
             <div className="ak-close">
-              <TextLink href="#expertise">See where we&apos;re strongest</TextLink>
+              <TextLink href="#expertise">See where Aarkledger is strongest</TextLink>
             </div>
           </div>
         </section>
@@ -628,13 +627,13 @@ export default function Home() {
                   <Line>Hands-on in the systems</Line> <Line>your finance runs on.</Line>
                 </h2>
                 <p className="ak-body" data-reveal="">
-                  We&apos;ve designed, implemented and maintained finance systems on SAP S/4HANA, Oracle NetSuite and
-                  Microsoft Dynamics 365 Business Central for clients across Asia-Pacific, from start-ups setting up their
+                  Finance systems designed, implemented and maintained on SAP S/4HANA, Oracle NetSuite and Microsoft
+                  Dynamics 365 Business Central for clients across Asia-Pacific, from start-ups setting up their
                   first real ERP to enterprises with complex business models and data spread across many systems.
                 </p>
                 <p className="ak-body" data-reveal="">
-                  We&apos;re just as fluent in QuickBooks Online, Xero, Zoho Books, Sage and Odoo, so we can work with what you run
-                  today and plan properly for what you&apos;ll need next.
+                  Equally fluent in QuickBooks Online, Xero, Zoho Books, Sage and Odoo, so the work starts in what you run
+                  today, with a proper plan for what you&apos;ll need next.
                 </p>
               </div>
               <div className="ak-exp-globe" data-reveal="">
@@ -705,7 +704,7 @@ export default function Home() {
 
             <div className="ak-spec">
               <h3 className="ak-h3" data-reveal="">
-                Where we&apos;re at our best
+                Where Aarkledger is strongest
               </h3>
               <ol className="ak-spec-list">
                 {SPECIALISMS.map(([t, l], i) => (
@@ -728,9 +727,9 @@ export default function Home() {
             <div className="ak-close">
               <span className="ak-double" data-reveal="draw" aria-hidden="true" />
               <div className="ak-close-links">
-                <TextLink href="#model">See how we run it</TextLink>
+                <TextLink href="#model">See how an engagement runs</TextLink>
                 <a href="#contact" className="ak-tlink ak-tlink--quiet">
-                  <span className="ak-link">Or tell us which one sounds familiar</span>
+                  <span className="ak-link">Or say which one sounds familiar</span>
                 </a>
               </div>
             </div>
@@ -743,11 +742,11 @@ export default function Home() {
             <Rule>06 · How it works</Rule>
             <div className="ak-head ak-head--8">
               <h2 className="ak-h2" data-reveal="lines">
-                <Line>We don&apos;t leave you with a plan.</Line> <Line>We run it with you.</Line>
+                <Line>A plan isn&apos;t the deliverable.</Line> <Line>Running it with you is.</Line>
               </h2>
               <p className="ak-lead" data-reveal="">
                 Every engagement starts inside your books and ends up inside your operating rhythm. Scope is agreed upfront
-                in a signed contract, so you always know what we own and when it&apos;s due.
+                in a signed contract, so you always know what Aarkledger owns and when it&apos;s due.
               </p>
             </div>
             <div className="ak-model-grid">
@@ -771,7 +770,7 @@ export default function Home() {
             <Rule>07 · Packages</Rule>
             <div className="ak-head ak-head--8">
               <h2 className="ak-h2" data-reveal="lines">
-                <Line>Three ways to bring us in.</Line>
+                <Line>Three ways to bring Aarkledger in.</Line>
               </h2>
               <p className="ak-lead" data-reveal="">
                 Start with the scope you need now and widen it as the business grows. Each package is scoped to your
@@ -810,8 +809,8 @@ export default function Home() {
               ))}
             </div>
             <p className="ak-pkg-note" data-reveal="">
-              Not sure which fits? Tell us what&apos;s still broken and we&apos;ll recommend one, or tell you if a single
-              project is enough.
+              Not sure which fits? Describe what&apos;s still broken and get a recommendation, or a straight answer if
+              a single project is enough.
             </p>
 
             <div className="ak-faq-wrap">
@@ -876,13 +875,13 @@ export default function Home() {
             <div className="ak-head ak-head--7">
               <div className="ak-fit">
                 <h2 className="ak-h2" data-reveal="lines">
-                  <Line>Tell us what&apos;s still broken.</Line>
+                  <Line>Tell Aarkledger what&apos;s still broken.</Line>
                 </h2>
                 <span className="ak-double ak-double--hero" data-reveal="double" aria-hidden="true" />
               </div>
               <p className="ak-lead" data-reveal="">
-                Share what you&apos;ve already tried and what still isn&apos;t working. Your message goes straight to our
-                partners, and you&apos;ll get an honest view of whether we&apos;re the right fit. No
+                Share what you&apos;ve already tried and what still isn&apos;t working. Your message goes straight to the
+                partners, and you&apos;ll get an honest view of whether Aarkledger is the right fit. No
                 obligation, and no pitch deck.
               </p>
             </div>
@@ -984,7 +983,7 @@ export default function Home() {
                   </button>
                   <p className="ak-micro">
                     Opens your email app with your message addressed to {EMAIL}. Nothing is stored on this website.
-                    How we handle what you send: <a href="/privacy">Privacy Notice</a>.
+                    How what you send is handled: <a href="/privacy">Privacy Notice</a>.
                   </p>
                 </form>
               </div>
@@ -995,7 +994,7 @@ export default function Home() {
                   <ol className="ak-next-list">
                     <li>You send the email.</li>
                     <li>A partner replies to arrange a first conversation.</li>
-                    <li>If we&apos;re a fit, you get a defined scope and a signed contract before any work starts.</li>
+                    <li>If it&apos;s a fit, you get a defined scope and a signed contract before any work starts.</li>
                   </ol>
                 </div>
                 <div className="ak-contacts">
