@@ -1055,48 +1055,142 @@ html[data-head-surface="light"] .ak-header {
   margin-top: 32px;
 }
 
-.ak-scrollcue {
-  display: none;
+/* 01 What we do: three pillars */
+.ak-hero-head {
+  max-width: 880px;
 }
 
-@media (min-width: 1024px) and (min-height: 760px) {
-  .ak-scrollcue {
-    position: absolute;
-    z-index: 1;
-    left: 50%;
-    bottom: 24px;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--on-dark-mute);
+.ak-pillars {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.ak-pillar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--charcoal);
+  border: 1px solid var(--hair-dark-2);
+  border-radius: var(--radius);
+  padding: 22px 24px 20px;
+  overflow: hidden;
+}
+
+.ak-pillar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green-light), var(--signal));
+}
+
+.ak-pillar-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ak-pillar-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  padding-top: 4px;
+}
+
+.ak-pillar-glyph {
+  flex: none;
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ak-pillar-glyph circle {
+  fill: var(--signal);
+  stroke: none;
+}
+
+html.ak-motion .ak-pillar .ak-pillar-glyph path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1200ms var(--ease) calc(300ms + var(--i, 0) * 90ms);
+}
+
+html.ak-motion .ak-pillar .ak-pillar-glyph circle {
+  opacity: 0;
+  transition: opacity 400ms var(--ease) calc(1200ms + var(--i, 0) * 90ms);
+}
+
+html.ak-motion .ak-pillar[data-in] .ak-pillar-glyph path {
+  stroke-dashoffset: 0;
+}
+
+html.ak-motion .ak-pillar[data-in] .ak-pillar-glyph circle {
+  opacity: 1;
+}
+
+.ak-pillar-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--on-dark);
+  margin-top: 16px;
+}
+
+.ak-pillar-body {
+  flex: 1;
+  margin-top: 8px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--on-dark-soft);
+}
+
+.ak-pillar-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair-dark);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-light);
+}
+
+.ak-pillar-focus > span[aria-hidden] {
+  white-space: nowrap;
+}
+
+/* reserve two tag rows side by side, so every card's divider lines up */
+@media (min-width: 960px) {
+  .ak-pillar-focus {
+    line-height: 1.5;
+    min-height: calc(14px + 3em + 4px);
+    align-content: flex-start;
   }
 }
 
-.ak-scrollcue-line {
-  position: relative;
-  width: 1px;
-  height: 48px;
-  background: var(--hair-dark-2);
-}
-
-.ak-scrollcue-line span {
-  position: absolute;
-  left: -2px;
-  top: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--signal);
-}
-
-html.ak-motion .ak-scrollcue-line span {
-  animation: ak-cue 1.8s var(--ease) infinite;
+@media (max-width: 959px) {
+  .ak-pillars {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .ak-pillar {
+    padding: 20px 18px 18px;
+  }
 }
 
 /* ===== Issue register ===== */
@@ -3926,23 +4020,6 @@ html.ak-motion [data-reveal="double"][data-in]::after {
   }
 }
 
-@keyframes ak-cue {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(43px);
-    opacity: 0;
-  }
-}
-
 @keyframes ak-spin {
   to {
     transform: rotate(360deg);
@@ -4028,7 +4105,6 @@ html {
   .ak-sticky-cta,
   .ak-rail,
   .ak-entropy,
-  .ak-scrollcue,
   .ak-skip {
     display: none !important;
   }

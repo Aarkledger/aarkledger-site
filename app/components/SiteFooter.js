@@ -1,7 +1,7 @@
 "use client";
 
 export default function SiteFooter({ logoSrc, email, corpEmail, phone, phoneTel, linkedin, basePath = "" }) {
-  // basePath lets the in-page story links work from other routes (e.g. "/" on /privacy -> "/#problem").
+  // basePath lets the in-page story links work from other routes (e.g. "/" on /privacy -> "/#what-we-do").
   const h = (id) => `${basePath}#${id}`;
   return (
     <footer className="ak-footer">
@@ -19,6 +19,7 @@ export default function SiteFooter({ logoSrc, email, corpEmail, phone, phoneTel,
           </div>
           <nav className="ak-footer-col" aria-label="The story">
             <span className="ak-footer-h">The story</span>
+            <a href={h("what-we-do")}>What we do</a>
             <a href={h("problem")}>The problem</a>
             <a href={h("shift")}>Why operators</a>
             <a href={h("team")}>Our team</a>
