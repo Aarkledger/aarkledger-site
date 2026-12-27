@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -37,10 +37,6 @@ const BIR = [
 export default function Deadlines() {
   const [year, setYear] = useState(2026);
   const [agency, setAgency] = useState("all");
-
-  useEffect(() => {
-    document.title = "Philippine Compliance Calendar — Aarkledger";
-  }, []);
 
   const showBir = agency === "all" || agency === "BIR";
   const showSec = agency === "all" || agency === "SEC";
