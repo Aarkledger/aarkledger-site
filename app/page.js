@@ -77,7 +77,7 @@ const PROOF = [
   ["2015", "Established. A decade-plus in accounting and finance."],
   ["IB + PE", "Led by finance professionals with investment banking and private equity experience."],
   ["3 leading ERPs", "We implement, migrate and maintain SAP S/4HANA, Oracle NetSuite and Microsoft Dynamics 365 Business Central, and run the finance operations built on them."],
-  ["Asia-Pacific", "Start-ups, SMEs and enterprises across the region."],
+  ["Asia-Pacific", "We serve start-ups, SMEs and large-\u2060scale enterprises across the region."],
 ];
 
 const ERPS = [
