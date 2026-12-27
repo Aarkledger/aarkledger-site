@@ -18,7 +18,7 @@ export const metadata = {
     shortcut: "/favicon.ico?v=3",
     apple: { url: "/site-icon?v=3", type: "image/png" },
   },
-  title: "Aarkledger | Your trusted partner for finance systems that scale",
+  title: "Aarkledger | The trusted partner for finance systems that scale",
   description:
     "Experienced finance operators who embed in your business: accounting, tax and compliance, FP&A, payroll, corporate & legal compliance, ERP systems (SAP S/4HANA, Oracle NetSuite, Microsoft Dynamics 365 Business Central) and data management for start-ups, SMEs and enterprises across Asia-Pacific. Since 2015.",
   keywords: [
@@ -38,7 +38,7 @@ export const metadata = {
     "Asia Pacific",
   ],
   openGraph: {
-    title: "Aarkledger | Your trusted partner for finance systems that scale",
+    title: "Aarkledger | The trusted partner for finance systems that scale",
     description:
       "An experienced finance team that embeds in your operations: accounting, compliance, FP&A, payroll, ERP systems and data across Asia-Pacific.",
     url: "https://aarkledger.com",
@@ -47,7 +47,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Aarkledger | Your trusted partner for finance systems that scale",
+    title: "Aarkledger | The trusted partner for finance systems that scale",
     description: "Experienced finance operators embedded in your business across Asia-Pacific. Since 2015.",
   },
   alternates: {

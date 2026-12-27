@@ -436,9 +436,9 @@ export default function Home() {
                 <Line>Stabilize, scale, then exit.</Line>
               </h1>
               <p className="ak-lead" data-reveal="" style={{ "--i": 2 }}>
-                Your trusted partner for finance systems that scale. For founders and finance leaders across
-                Asia-Pacific, we steady the books, build for growth and get you ready for exit, then stay to run it
-                with you.
+                We&apos;re experienced finance operators working with founders and finance leaders across
+                Asia-Pacific. We work inside your business, in your systems and to your deadlines, and we answer for
+                the numbers every month.
               </p>
             </div>
             <ol className="ak-pillars">
