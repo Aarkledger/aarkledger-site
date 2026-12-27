@@ -1,50 +1,57 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { DEADLINES, LAST_VERIFIED } from "./data/deadlines.mjs";
+import { HOLIDAYS, YEARS, holidaysFor } from "./data/holidays.mjs";
+import {
+  MONTHS,
+  DOW,
+  daysBetween,
+  deadlinesForYear,
+  defaultYear,
+  longLabel,
+  manilaToday,
+  nextDeadline,
+  shortLabel,
+  weekday,
+} from "./lib/dates.mjs";
 
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-const DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+function countdown(days) {
+  if (days === 0) return "Due today";
+  if (days === 1) return "Due tomorrow";
+  return `In ${days} days`;
+}
 
-// Statutory "on or before" due dates for calendar-year taxpayers.
-const BIR = [
-  { m: 1, d: 25, title: "VAT & Percentage Tax — Q4", desc: "BIR Form 2550Q (VAT) and 2551Q (percentage tax) for the 4th quarter of the prior year." },
-  { m: 1, d: 30, title: "Annual Inventory List", desc: "Submission of the inventory list for taxpayers with a taxable year ending December 31." },
-  { m: 1, d: 31, title: "Expanded Withholding Tax — Q4", desc: "BIR Form 1601-EQ (quarterly EWT) for Q4 of the prior year." },
-  { m: 1, d: 31, title: "Annual WHT on Compensation", desc: "BIR Form 1604-C with the alphalist of employees (prior year)." },
-  { m: 1, d: 31, title: "Annual Final WHT", desc: "BIR Form 1604-F with the alphalist (prior year)." },
-  { m: 1, d: 31, title: "Issue Form 2316 to employees", desc: "Employers give each employee their Certificate of Compensation Payment / Tax Withheld." },
-  { m: 2, d: 28, title: "Submit Form 2316 to the BIR", desc: "Duplicate 2316s for employees qualified for substituted filing are filed with the BIR." },
-  { m: 3, d: 1, title: "Annual Alphalist of EWT", desc: "BIR Form 1604-E — annual information return of creditable income taxes withheld (expanded)." },
-  { m: 4, d: 15, title: "Annual Income Tax Return", desc: "BIR Form 1701/1701A (individuals) and 1702-RT/EX/MX (corporations) for the prior calendar year." },
-  { m: 4, d: 25, title: "VAT & Percentage Tax — Q1", desc: "BIR Form 2550Q (VAT) and 2551Q (percentage tax) for Q1." },
-  { m: 4, d: 30, title: "Expanded Withholding Tax — Q1", desc: "BIR Form 1601-EQ for Q1." },
-  { m: 5, d: 15, title: "Quarterly ITR (individuals) — Q1", desc: "BIR Form 1701Q for the first quarter." },
-  { m: 5, d: 30, title: "Quarterly ITR (corporations) — Q1", desc: "BIR Form 1702Q — within 60 days after the close of Q1." },
-  { m: 7, d: 25, title: "VAT & Percentage Tax — Q2", desc: "BIR Form 2550Q and 2551Q for Q2." },
-  { m: 7, d: 31, title: "Expanded Withholding Tax — Q2", desc: "BIR Form 1601-EQ for Q2." },
-  { m: 8, d: 15, title: "Quarterly ITR (individuals) — Q2", desc: "BIR Form 1701Q for the second quarter." },
-  { m: 8, d: 29, title: "Quarterly ITR (corporations) — Q2", desc: "BIR Form 1702Q — within 60 days after the close of Q2." },
-  { m: 10, d: 15, title: "2nd income-tax installment (individuals)", desc: "For individuals who opted to pay the annual income tax in two installments." },
-  { m: 10, d: 25, title: "VAT & Percentage Tax — Q3", desc: "BIR Form 2550Q and 2551Q for Q3." },
-  { m: 10, d: 31, title: "Expanded Withholding Tax — Q3", desc: "BIR Form 1601-EQ for Q3." },
-  { m: 11, d: 15, title: "Quarterly ITR (individuals) — Q3", desc: "BIR Form 1701Q for the third quarter." },
-  { m: 11, d: 29, title: "Quarterly ITR (corporations) — Q3", desc: "BIR Form 1702Q — within 60 days after the close of Q3." },
-];
+function movedNote(item) {
+  const reasons = item.skipped.map((s) => (DOW.includes(s.reason) ? s.reason : `${s.reason} (${shortLabel(s.date)})`));
+  return `Statutory date ${shortLabel(item.statutory)}. Moves past ${reasons.join(", ")}.`;
+}
 
-export default function DeadlinesCalendar() {
-  const [year, setYear] = useState(2026);
+export default function DeadlinesCalendar({ initialToday }) {
+  // The server passes its Manila date so the first client render matches the
+  // HTML; the browser then switches to its own clock, still in Manila time.
+  const [today, setToday] = useState(initialToday);
+  const [chosenYear, setChosenYear] = useState(null);
   const [agency, setAgency] = useState("all");
+
+  useEffect(() => {
+    setToday(manilaToday());
+  }, []);
+
+  const autoYear = useMemo(() => defaultYear(DEADLINES, YEARS, holidaysFor, today), [today]);
+  const year = chosenYear ?? autoYear;
+  const next = useMemo(() => nextDeadline(DEADLINES, YEARS, holidaysFor, today), [today]);
 
   const showBir = agency === "all" || agency === "BIR";
   const showSec = agency === "all" || agency === "SEC";
 
-  const byMonth = MONTHS.map((name, i) => ({
-    name,
-    items: BIR.filter((x) => x.m === i + 1),
-  }));
+  const byMonth = useMemo(() => {
+    const items = deadlinesForYear(DEADLINES, year, holidaysFor(year));
+    return MONTHS.map((name, i) => ({
+      name,
+      items: items.filter((x) => Number(x.effective.slice(5, 7)) === i + 1 && Number(x.effective.slice(0, 4)) === year),
+    }));
+  }, [year]);
 
   return (
     <div className="cal-page">
@@ -59,16 +66,33 @@ export default function DeadlinesCalendar() {
           <h1>Philippine Compliance Calendar</h1>
           <p>
             Key recurring SEC and BIR filing deadlines for calendar-year
-            taxpayers. Choose a year to see how each statutory due date falls.
+            taxpayers, with the working day each due date moves to when it
+            falls on a weekend or a holiday.
           </p>
+
+          {next && (
+            <section className="cal-next" aria-labelledby="cal-next-h">
+              <div className="cal-next-head">
+                <span id="cal-next-h" className="cal-next-label">Next deadline</span>
+                <span className="cal-next-count">{countdown(daysBetween(today, next.effective))}</span>
+              </div>
+              <p className="cal-next-title">
+                <span className={`cal-tag ${next.agency === "SEC" ? "sec" : "bir"}`}>{next.agency}</span>
+                {next.title}
+              </p>
+              <p className="cal-next-date">{longLabel(next.effective)}</p>
+              {next.moved && <p className="cal-next-moved">{movedNote(next)}</p>}
+            </section>
+          )}
 
           <div className="cal-controls">
             <div className="cal-toggle" role="group" aria-label="Year">
-              {[2026, 2027].map((y) => (
+              {YEARS.map((y) => (
                 <button
                   key={y}
                   className={year === y ? "active" : ""}
-                  onClick={() => setYear(y)}
+                  aria-pressed={year === y}
+                  onClick={() => setChosenYear(y)}
                 >
                   {y}
                 </button>
@@ -83,6 +107,7 @@ export default function DeadlinesCalendar() {
                 <button
                   key={key}
                   className={agency === key ? "active" : ""}
+                  aria-pressed={agency === key}
                   onClick={() => setAgency(key)}
                 >
                   {label}
@@ -90,6 +115,9 @@ export default function DeadlinesCalendar() {
               ))}
             </div>
           </div>
+          <p className="cal-verified">
+            {LAST_VERIFIED ? `Last verified ${longLabel(LAST_VERIFIED)}` : "Last verified: pending review"}
+          </p>
         </div>
       </header>
 
@@ -131,28 +159,23 @@ export default function DeadlinesCalendar() {
             month.items.length === 0 ? null : (
               <section className="cal-month" key={month.name}>
                 <h2>{month.name} {year}</h2>
-                {month.items.map((item, idx) => {
-                  const dt = new Date(year, item.m - 1, item.d);
-                  const day = dt.getDay();
-                  const weekend = day === 0 || day === 6;
+                {month.items.map((item) => {
+                  const [, m, d] = item.effective.split("-").map(Number);
+                  const past = item.effective < today;
                   return (
-                    <div className="cal-row" key={idx}>
+                    <div className={`cal-row${past ? " is-past" : ""}`} key={item.id}>
                       <div>
                         <span className="cal-date">
-                          {MONTHS[item.m - 1].slice(0, 3)} {item.d}
+                          {MONTHS[m - 1].slice(0, 3)} {d}
                         </span>
-                        <span className="cal-dow">{DOW[day]}</span>
+                        <span className="cal-dow">{DOW[weekday(item.effective)]}</span>
                       </div>
                       <div className="cal-body">
                         <strong>{item.title}</strong>
                         <span>{item.desc}</span>
-                        {weekend && (
-                          <span className="cal-weekend">
-                            Falls on a {DOW[day]} — moves to the next working day.
-                          </span>
-                        )}
+                        {item.moved && <span className="cal-weekend">{movedNote(item)}</span>}
                       </div>
-                      <span className="cal-tag bir">BIR</span>
+                      <span className="cal-tag bir">{item.agency}</span>
                     </div>
                   );
                 })}
@@ -182,15 +205,29 @@ export default function DeadlinesCalendar() {
           </section>
         )}
 
+        <details className="cal-holidays">
+          <summary>Holidays applied for {year}</summary>
+          <ul>
+            {(HOLIDAYS[year] || []).map((h) => (
+              <li key={h.date}>
+                <span className="cal-holiday-date">{shortLabel(h.date)}</span> {h.name}
+                <span className="cal-holiday-type">{h.type === "regular" ? "Regular holiday" : "Special non-working day"}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+
         <p className="cal-disclaimer">
           <strong>Please note:</strong> these are the standard statutory due
           dates for calendar-year taxpayers, provided for general guidance only.
-          When a deadline falls on a weekend or a national or local holiday it
-          generally moves to the next working day. Covered forms, filing
-          channels, and dates can change through BIR revenue issuances and SEC
-          advisories, and fiscal-year taxpayers follow a different schedule.
-          Always confirm against the latest official BIR and SEC issuances — and
-          reach out to Aarkledger for the obligations specific to your entity.
+          When a deadline falls on a weekend or a national holiday it moves to
+          the next working day, and the calendar shows both dates. Local
+          holidays can also move a deadline for filers in that area. Covered
+          forms, filing channels, and dates can change through BIR revenue
+          issuances and SEC advisories, and fiscal-year taxpayers follow a
+          different schedule. Always confirm against the latest official BIR
+          and SEC issuances — and reach out to Aarkledger for the obligations
+          specific to your entity.
         </p>
       </main>
     </div>
