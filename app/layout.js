@@ -46,7 +46,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Aarkledger | The trusted partner for finance systems that scale",
     description: "Experienced finance operators embedded in your business across Asia-Pacific. Since 2015.",
   },
