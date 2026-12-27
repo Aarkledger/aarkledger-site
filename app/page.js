@@ -28,12 +28,39 @@ import { onProgress, prefersReducedMotion, useStoryEngine } from "./components/u
 /* ------------------------------------------------------------------ */
 
 const ISSUES = [
-  "Month-end close: day 19 and counting",
   "Bank reconciliation: unexplained variance",
-  "ERP go-live: live, barely used",
-  "Compliance notice: received, unresolved",
+  "Intercompany balances: won't eliminate",
+  "Month-end close: day 19 and counting",
+  "ERP: live on a broken chart of accounts",
+  "Accruals: booked by hand, if at all",
   "Board reporting: figures disputed",
-  "Payroll remittances: run on spreadsheets",
+];
+
+const PILLARS = [
+  {
+    code: "01",
+    tag: "Scale",
+    glyph: "scale",
+    title: "Built to scale",
+    body: "We build finance systems for ambitious business models that scale exponentially.",
+    focus: ["ERP architecture", "Close & controls", "FP&A"],
+  },
+  {
+    code: "02",
+    tag: "Exit",
+    glyph: "exit",
+    title: "Ready for due diligence",
+    body: "We help founders and entrepreneurs build due diligence-ready systems for a clean exit valuation.",
+    focus: ["Reconciled books", "Audit trail", "Investor reporting"],
+  },
+  {
+    code: "03",
+    tag: "Stabilize",
+    glyph: "stabilize",
+    title: "Stable, then better",
+    body: "We stabilize problematic systems, cure defects, implement solutions and create a culture of continuous improvement.",
+    focus: ["Remediation", "Process fixes", "Monthly cadence"],
+  },
 ];
 
 const FUNCTIONS = [
@@ -49,7 +76,7 @@ const FUNCTIONS = [
 const PROOF = [
   ["2015", "Established. A decade-plus in accounting and finance."],
   ["IB + PE", "Led by finance professionals with investment banking and private equity experience."],
-  ["3 leading ERPs", "SAP S/4HANA, Oracle NetSuite and Microsoft Dynamics 365 Business Central."],
+  ["3 leading ERPs", "We implement, migrate and maintain SAP S/4HANA, Oracle NetSuite and Microsoft Dynamics 365 Business Central, and run the finance operations built on them."],
   ["Asia-Pacific", "Start-ups, SMEs and enterprises across the region."],
 ];
 
@@ -57,19 +84,19 @@ const ERPS = [
   {
     code: "ERP-01",
     name: "SAP S/4HANA",
-    body: "For enterprises and groups with complex structures and high transaction volumes, where one system has to carry many entities and a demanding close.",
+    body: "We implement, maintain and run finance on SAP S/4HANA for enterprises and groups with complex structures and high transaction volumes, where one system has to carry many entities and a demanding close.",
     work: ["Multi-entity structures", "Group consolidation", "Post-go-live health checks"],
   },
   {
     code: "ERP-02",
     name: "Oracle NetSuite",
-    body: "For high-growth companies adding entities, subsidiaries and revenue streams, often moving up from entry-level accounting software.",
+    body: "We set up, scale and support NetSuite for high-growth companies adding entities, subsidiaries and revenue streams, often moving up from entry-level accounting software.",
     work: ["Subsidiary set-up and roll-ups", "Migration from entry-level software", "Configuration as you scale"],
   },
   {
     code: "ERP-03",
     name: "Microsoft Dynamics 365 Business Central",
-    body: "For SMEs and mid-market businesses outgrowing their accounting software and wanting an ERP their own people can run.",
+    body: "We move SMEs and mid-market businesses onto Business Central when they outgrow their accounting software, then train their people to run it and keep it healthy.",
     work: ["Migration from QuickBooks Online or Xero", "User training", "Regular health checks"],
   },
 ];
@@ -236,6 +263,26 @@ function Line({ children }) {
   );
 }
 
+// Small line glyphs for the three pillars; the stroke draws in on reveal.
+function PillarGlyph({ kind }) {
+  const paths = {
+    scale: ["M4 42h48", "M6 38c14 0 22-2 30-10s12-18 14-24"],
+    exit: ["M14 6h20l10 10v30H14z", "M34 6v10h10", "M21 30l6 6 10-12"],
+    stabilize: ["M4 26l5-14 5 26 5-20 5 14 5-8 5 4 5-2h11"],
+  };
+  const dots = { scale: [[50, 4]], exit: [], stabilize: [[50, 26]] };
+  return (
+    <svg className="ak-pillar-glyph" viewBox="0 0 56 48" width="56" height="48" aria-hidden="true">
+      {paths[kind].map((d) => (
+        <path key={d} d={d} pathLength="1" />
+      ))}
+      {dots[kind].map(([cx, cy]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.5" />
+      ))}
+    </svg>
+  );
+}
+
 function TextLink({ href, children, onClick, down }) {
   return (
     <a href={href} className="ak-tlink" onClick={onClick}>
@@ -378,25 +425,68 @@ export default function Home() {
       <SiteHeader logoSrc={LOGO_SRC} email={EMAIL} phone={PHONE} phoneTel={PHONE_TEL} />
 
       <main id="top">
-        {/* ============================ 01 PROBLEM ============================ */}
-        <section className="ak-chapter ak-dark ak-hero" id="problem" data-surface="dark" data-progress="0,0.07">
+        {/* ============================ 01 WHAT WE DO ============================ */}
+        <section className="ak-chapter ak-dark ak-hero" id="what-we-do" data-surface="dark" data-progress="0,0.07">
           <EntropyField />
           <div className="ak-hero-vignette" aria-hidden="true" />
           <div className="ak-shell ak-hero-in">
-            <Rule>01 · For founders and finance leaders across Asia-Pacific</Rule>
+            <Rule>01 · What we do</Rule>
+            <div className="ak-hero-head">
+              <h1 className="ak-h1" data-reveal="lines">
+                <Line>Scale. Exit. Stabilize.</Line>
+              </h1>
+              <p className="ak-lead" data-reveal="" style={{ "--i": 2 }}>
+                We&apos;re an embedded finance and ERP team for founders and finance leaders across Asia-Pacific. We
+                build the finance systems your next stage depends on, then stay to run them with you.
+              </p>
+            </div>
+            <ol className="ak-pillars">
+              {PILLARS.map((p, i) => (
+                <li className="ak-pillar" key={p.tag} data-reveal="" style={{ "--i": 3 + i }}>
+                  <div className="ak-pillar-top">
+                    <span className="ak-pillar-code">
+                      {p.code} · {p.tag}
+                    </span>
+                    <PillarGlyph kind={p.glyph} />
+                  </div>
+                  <h2 className="ak-pillar-title">{p.title}</h2>
+                  <p className="ak-pillar-body">{p.body}</p>
+                  <p className="ak-pillar-focus">
+                    <span className="ak-sr">Focus: {p.focus.join(", ")}</span>
+                    {p.focus.map((f) => (
+                      <span key={f} aria-hidden="true">
+                        {f}
+                      </span>
+                    ))}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <div className="ak-ctas" data-reveal="" style={{ "--i": 6 }}>
+              <TextLink href="#problem" down>
+                What the consultants left behind
+              </TextLink>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================ 02 PROBLEM ============================ */}
+        <section className="ak-chapter ak-dark ak-circuit ak-problem" id="problem" data-surface="dark">
+          <div className="ak-shell">
+            <Rule>02 · The problem</Rule>
             <div className="ak-hero-grid">
               <div className="ak-hero-copy">
-                <h1 className="ak-h1" data-reveal="lines">
-                  <Line>The consultants left.</Line> <Line>The problems didn&apos;t.</Line>
-                </h1>
+                <h2 className="ak-h2" data-reveal="lines">
+                  <Line>The consultants left.</Line> <Line>The books still don&apos;t reconcile.</Line>
+                </h2>
                 <p className="ak-lead" data-reveal="" style={{ "--i": 2 }}>
-                  The close still drags into the third week. Reconciliations still need explaining. The ERP that was
-                  meant to fix everything went live and quietly stalled. A compliance notice arrived that nobody saw
-                  coming, and the board pack is full of numbers nobody quite trusts.
+                  Bank and intercompany accounts that never tie out. A month-end close that drags into the third week.
+                  An ERP that went live on a broken chart of accounts and never recovered. Board reports built on
+                  numbers nobody quite trusts.
                 </p>
                 <p className="ak-body ak-body--dark" data-reveal="" style={{ "--i": 3 }}>
-                  Each consultant delivered a diagnosis and a deck. Then the engagement ended, and the problem stayed with
-                  you.
+                  Each consultant delivered a diagnosis and a deck. Nobody stayed to fix the ledger, so the defects
+                  stayed in your finance system, and in every number it produces.
                 </p>
                 <div className="ak-ctas" data-reveal="" style={{ "--i": 4 }}>
                   <TextLink href="#shift" down>
@@ -409,18 +499,12 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <a href="#shift" className="ak-scrollcue" data-pause-offscreen="" aria-hidden="true" tabIndex={-1}>
-            <span className="ak-scrollcue-line">
-              <span />
-            </span>
-            Why it keeps happening
-          </a>
         </section>
 
-        {/* ============================ 02 SHIFT ============================ */}
+        {/* ============================ 03 SHIFT ============================ */}
         <section className="ak-chapter ak-light ak-paper" id="shift" data-surface="light">
           <div className="ak-shell">
-            <Rule>02 · Why operators</Rule>
+            <Rule>03 · Why operators</Rule>
             <div className="ak-head ak-head--8">
               <h2 className="ak-h2" data-reveal="lines">
                 <Line>You don&apos;t need another consultant.</Line> <Line>You need an operator who stays.</Line>
@@ -462,10 +546,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============================ 03 TEAM ============================ */}
+        {/* ============================ 04 TEAM ============================ */}
         <section className="ak-chapter ak-dark ak-circuit" id="team" data-surface="dark">
           <div className="ak-shell">
-            <Rule>03 · Our team</Rule>
+            <Rule>04 · Our team</Rule>
             <div className="ak-head ak-head--7">
               <h2 className="ak-h2" data-reveal="lines">
                 <Line>Meet Aarkledger:</Line> <Line>the finance team that</Line> <Line>works from the inside.</Line>
@@ -532,10 +616,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============================ 04 EXPERTISE ============================ */}
+        {/* ============================ 05 EXPERTISE ============================ */}
         <section className="ak-chapter ak-light ak-paper" id="expertise" data-surface="light">
           <div className="ak-shell">
-            <Rule>04 · Expertise</Rule>
+            <Rule>05 · Expertise</Rule>
             <div className="ak-exp-head">
               <div className="ak-exp-copy">
                 <h2 className="ak-h2" data-reveal="lines">
@@ -654,7 +738,7 @@ export default function Home() {
         {/* ============================ 05 MODEL ============================ */}
         <section className="ak-chapter ak-dark ak-circuit" id="model" data-surface="dark">
           <div className="ak-shell">
-            <Rule>05 · How it works</Rule>
+            <Rule>06 · How it works</Rule>
             <div className="ak-head ak-head--8">
               <h2 className="ak-h2" data-reveal="lines">
                 <Line>We don&apos;t leave you with a plan.</Line> <Line>We run it with you.</Line>
@@ -682,7 +766,7 @@ export default function Home() {
         {/* ============================ 06 PACKAGES ============================ */}
         <section className="ak-chapter ak-light ak-paper" id="packages" data-surface="light">
           <div className="ak-shell">
-            <Rule>06 · Packages</Rule>
+            <Rule>07 · Packages</Rule>
             <div className="ak-head ak-head--8">
               <h2 className="ak-h2" data-reveal="lines">
                 <Line>Three ways to bring us in.</Line>
@@ -786,7 +870,7 @@ export default function Home() {
         {/* ============================ 07 CONTACT ============================ */}
         <section className="ak-chapter ak-dark ak-circuit" id="contact" data-surface="dark">
           <div className="ak-shell">
-            <Rule>07 · Start here</Rule>
+            <Rule>08 · Start here</Rule>
             <div className="ak-head ak-head--7">
               <div className="ak-fit">
                 <h2 className="ak-h2" data-reveal="lines">

@@ -5,13 +5,14 @@ import { ArrowRight } from "./icons";
 import { observe } from "./useStoryEngine";
 
 const CHAPTERS = [
-  ["problem", "01", "The problem"],
-  ["shift", "02", "Why operators"],
-  ["team", "03", "Our team"],
-  ["expertise", "04", "Expertise"],
-  ["model", "05", "How it works"],
-  ["packages", "06", "Packages"],
-  ["contact", "07", "Start here"],
+  ["what-we-do", "01", "What we do"],
+  ["problem", "02", "The problem"],
+  ["shift", "03", "Why operators"],
+  ["team", "04", "Our team"],
+  ["expertise", "05", "Expertise"],
+  ["model", "06", "How it works"],
+  ["packages", "07", "Packages"],
+  ["contact", "08", "Start here"],
 ];
 
 // One name per chapter everywhere: eyebrow, rail, nav, menu and footer.
@@ -41,12 +42,12 @@ export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
 
   /* sticky mobile CTA visibility */
   useEffect(() => {
-    const problem = document.getElementById("problem");
+    const hero = document.getElementById("what-we-do");
     const contact = document.getElementById("contact");
     const offs = [];
-    if (problem)
+    if (hero)
       offs.push(
-        observe(problem, (v, entry) => {
+        observe(hero, (v, entry) => {
           const past = !v && entry && entry.boundingClientRect.top < 0;
           setCtaShow(past);
         }, "0px")
@@ -102,7 +103,7 @@ export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
     <>
       {/* Without JS the menu sheet cannot open, so hide its toggle. */}
       <noscript dangerouslySetInnerHTML={{ __html: "<style>.ak-menu-btn{display:none!important}</style>" }} />
-      <a className="ak-skip" href="#problem">
+      <a className="ak-skip" href="#what-we-do">
         Skip to content
       </a>
       <header className="ak-header">
