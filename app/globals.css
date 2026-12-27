@@ -5149,6 +5149,28 @@ html:has(.ak-legal) {
   color: var(--text-soft);
 }
 
+.cal-holiday-name {
+  flex: 1 1 220px;
+}
+
+.cal-holiday-cov {
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+
+.cal-body > span {
+  display: block;
+}
+
+.cal-holiday-type strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cal-weekend.cal-local {
+  color: var(--text-soft);
+}
+
 .cal-disclaimer {
   border-left: 3px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 5%, transparent);

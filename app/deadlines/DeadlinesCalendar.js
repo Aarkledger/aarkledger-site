@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { DEADLINES, LAST_VERIFIED } from "./data/deadlines.mjs";
-import { HOLIDAYS, YEARS, holidaysFor } from "./data/holidays.mjs";
+import { FIRM, HOLIDAYS, LOCAL, WITH_ESTIMATES, YEARS } from "./data/holidays.mjs";
 import {
   MONTHS,
   DOW,
@@ -22,10 +22,35 @@ function countdown(days) {
   return `In ${days} days`;
 }
 
+const MAPS = { firm: FIRM, estimates: WITH_ESTIMATES, local: LOCAL };
+
 function movedNote(item) {
   const reasons = item.skipped.map((s) => (DOW.includes(s.reason) ? s.reason : `${s.reason} (${shortLabel(s.date)})`));
   return `Statutory date ${shortLabel(item.statutory)}. Moves past ${reasons.join(", ")}.`;
 }
+
+function proclaimedNote(item) {
+  const { effective, holiday, date } = item.ifProclaimed;
+  return `Moves to ${shortLabel(effective)} if ${holiday} is proclaimed for ${date ? shortLabel(date) : "that week"}.`;
+}
+
+function localNote(item) {
+  const h = item.local;
+  return `${h.coverage}: ${h.name} on this date${h.note ? `. ${h.note}` : ""}. Confirm with your RDO.`;
+}
+
+const EFFECT = {
+  yes: "Moves deadlines",
+  no: "Does not move deadlines",
+  local: "Local: check with your RDO",
+  "if-proclaimed": "Moves deadlines once proclaimed",
+};
+
+const TYPE_LABEL = {
+  regular: "Regular holiday",
+  special: "Special non-working day",
+  "special-working": "Special working day",
+};
 
 export default function DeadlinesCalendar({ initialToday }) {
   // The server passes its Manila date so the first client render matches the
@@ -38,15 +63,15 @@ export default function DeadlinesCalendar({ initialToday }) {
     setToday(manilaToday());
   }, []);
 
-  const autoYear = useMemo(() => defaultYear(DEADLINES, YEARS, holidaysFor, today), [today]);
+  const autoYear = useMemo(() => defaultYear(DEADLINES, YEARS, MAPS, today), [today]);
   const year = chosenYear ?? autoYear;
-  const next = useMemo(() => nextDeadline(DEADLINES, YEARS, holidaysFor, today), [today]);
+  const next = useMemo(() => nextDeadline(DEADLINES, YEARS, MAPS, today), [today]);
 
   const showBir = agency === "all" || agency === "BIR";
   const showSec = agency === "all" || agency === "SEC";
 
   const byMonth = useMemo(() => {
-    const items = deadlinesForYear(DEADLINES, year, holidaysFor(year));
+    const items = deadlinesForYear(DEADLINES, year, MAPS);
     return MONTHS.map((name, i) => ({
       name,
       items: items.filter((x) => Number(x.effective.slice(5, 7)) === i + 1 && Number(x.effective.slice(0, 4)) === year),
@@ -82,6 +107,8 @@ export default function DeadlinesCalendar({ initialToday }) {
               </p>
               <p className="cal-next-date">{longLabel(next.effective)}</p>
               {next.moved && <p className="cal-next-moved">{movedNote(next)}</p>}
+              {next.ifProclaimed && <p className="cal-next-moved">{proclaimedNote(next)}</p>}
+              {next.local && <p className="cal-next-moved">{localNote(next)}</p>}
             </section>
           )}
 
@@ -174,6 +201,8 @@ export default function DeadlinesCalendar({ initialToday }) {
                         <strong>{item.title}</strong>
                         <span>{item.desc}</span>
                         {item.moved && <span className="cal-weekend">{movedNote(item)}</span>}
+                        {item.ifProclaimed && <span className="cal-weekend">{proclaimedNote(item)}</span>}
+                        {item.local && <span className="cal-weekend cal-local">{localNote(item)}</span>}
                       </div>
                       <span className="cal-tag bir">{item.agency}</span>
                     </div>
@@ -206,12 +235,19 @@ export default function DeadlinesCalendar({ initialToday }) {
         )}
 
         <details className="cal-holidays">
-          <summary>Holidays applied for {year}</summary>
+          <summary>Holidays in {year} and how they affect deadlines</summary>
           <ul>
             {(HOLIDAYS[year] || []).map((h) => (
-              <li key={h.date}>
-                <span className="cal-holiday-date">{shortLabel(h.date)}</span> {h.name}
-                <span className="cal-holiday-type">{h.type === "regular" ? "Regular holiday" : "Special non-working day"}</span>
+              <li key={h.date + h.name}>
+                <span className="cal-holiday-date">{shortLabel(h.date)}</span>
+                <span className="cal-holiday-name">
+                  {h.name}
+                  {h.coverage !== "Nationwide" && <span className="cal-holiday-cov"> · {h.coverage}</span>}
+                  {h.status === "estimate" && <span className="cal-holiday-cov"> · estimated, awaiting proclamation</span>}
+                </span>
+                <span className="cal-holiday-type">
+                  <strong>{EFFECT[h.moves]}</strong> · {TYPE_LABEL[h.type]} · {h.basis}
+                </span>
               </li>
             ))}
           </ul>
@@ -220,9 +256,11 @@ export default function DeadlinesCalendar({ initialToday }) {
         <p className="cal-disclaimer">
           <strong>Please note:</strong> these are the standard statutory due
           dates for calendar-year taxpayers, provided for general guidance only.
-          When a deadline falls on a weekend or a national holiday it moves to
-          the next working day, and the calendar shows both dates. Local
-          holidays can also move a deadline for filers in that area. Covered
+          When a due date falls on a Saturday, Sunday or holiday, e-filing and
+          payment move to the next business day (RMC 65-2016), and the calendar
+          shows both dates. A special working day, such as EDSA Anniversary,
+          does not move a deadline. Local holidays are flagged but not applied:
+          confirm with your RDO before relying on one. Covered
           forms, filing channels, and dates can change through BIR revenue
           issuances and SEC advisories, and fiscal-year taxpayers follow a
           different schedule. Always confirm against the latest official BIR

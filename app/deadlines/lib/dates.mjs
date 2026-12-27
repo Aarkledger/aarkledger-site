@@ -81,14 +81,38 @@ export function effectiveDate(statutory, holidays) {
 }
 
 /**
- * Concrete dated deadlines for one year.
+ * @typedef {Object} HolidayMaps
+ * @property {Map<string, {name: string}>} firm nationwide non-working days (always move a deadline)
+ * @property {Map<string, {name: string}>} [estimates] firm days plus estimated ones not yet proclaimed
+ * @property {Map<string, {name: string, coverage: string, note?: string}>} [local] local non-working days
+ */
+
+const asMaps = (m) => (m instanceof Map ? { firm: m } : m);
+
+/**
+ * Concrete dated deadlines for one year, sorted by effective date. Each item
+ * carries the firm effective date, `ifProclaimed` when an estimated holiday
+ * would move it further, and `local` when it lands on a local holiday.
  * @param {import("../data/deadlines.mjs").Deadline[]} deadlines
  * @param {number} year
- * @param {Map<string, {name: string}>} holidays
+ * @param {HolidayMaps | Map<string, {name: string}>} holidays
  */
 export function deadlinesForYear(deadlines, year, holidays) {
+  const maps = asMaps(holidays);
   return deadlines
-    .map((dl) => ({ ...dl, year, ...effectiveDate(iso(year, dl.due.month, dl.due.day), holidays) }))
+    .map((dl) => {
+      const firm = effectiveDate(iso(year, dl.due.month, dl.due.day), maps.firm);
+      let ifProclaimed = null;
+      if (maps.estimates) {
+        const est = effectiveDate(firm.statutory, maps.estimates);
+        if (est.effective !== firm.effective) {
+          const extra = est.skipped.find((s) => !maps.firm.has(s.date) && maps.estimates.has(s.date));
+          ifProclaimed = { effective: est.effective, holiday: extra ? extra.reason : "an estimated holiday", date: extra ? extra.date : null };
+        }
+      }
+      const localHoliday = maps.local && maps.local.get(firm.effective);
+      return { ...dl, year, ...firm, ifProclaimed, local: localHoliday || null };
+    })
     .sort((a, b) => (a.effective < b.effective ? -1 : a.effective > b.effective ? 1 : 0));
 }
 
@@ -96,17 +120,17 @@ export function deadlinesForYear(deadlines, year, holidays) {
  * The first deadline whose effective date is today or later, across the given years.
  * @returns {null | (ReturnType<typeof deadlinesForYear>[number])}
  */
-export function nextDeadline(deadlines, years, holidaysFor, today) {
+export function nextDeadline(deadlines, years, holidays, today) {
   for (const year of [...years].sort()) {
-    const hit = deadlinesForYear(deadlines, year, holidaysFor(year)).find((d) => d.effective >= today);
+    const hit = deadlinesForYear(deadlines, year, holidays).find((d) => d.effective >= today);
     if (hit) return hit;
   }
   return null;
 }
 
 /** The year the calendar should open on: the year of the next upcoming deadline. */
-export function defaultYear(deadlines, years, holidaysFor, today) {
-  const next = nextDeadline(deadlines, years, holidaysFor, today);
+export function defaultYear(deadlines, years, holidays, today) {
+  const next = nextDeadline(deadlines, years, holidays, today);
   if (next) return next.year;
   const sorted = [...years].sort();
   return sorted[sorted.length - 1];
