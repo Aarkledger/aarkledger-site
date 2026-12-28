@@ -28,10 +28,31 @@ const securityHeaders = [
   { key: "Content-Security-Policy-Report-Only", value: csp },
 ];
 
+// investment.aarkledger.com is served by this same app: its home page is the
+// /investment route. Every other page path on that host redirects to the main
+// site, so no page is served on two hosts. Build assets, icons, share images
+// and robots.txt are served on both.
+const INVESTMENT_HOST = [{ type: "host", value: "investment.aarkledger.com" }];
+
 const nextConfig = {
   reactStrictMode: true,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return [
+      { source: "/investment", has: INVESTMENT_HOST, destination: "/", permanent: true },
+      {
+        source: "/:path((?!_next/|favicon\\.ico$|site-icon|icon|apple-icon|opengraph-image|twitter-image|robots\\.txt$).+)",
+        has: INVESTMENT_HOST,
+        destination: "https://aarkledger.com/:path",
+        permanent: true,
+      },
+    ];
+  },
+  async rewrites() {
+    // beforeFiles: checked before app routes, so "/" maps here rather than to the home page.
+    return { beforeFiles: [{ source: "/", has: INVESTMENT_HOST, destination: "/investment" }] };
   },
 };
 
