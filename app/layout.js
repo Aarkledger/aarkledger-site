@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Archivo } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -62,7 +63,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={archivo.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
