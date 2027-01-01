@@ -1,8 +1,13 @@
 import DeadlinesCalendar from "./DeadlinesCalendar";
+import { manilaToday } from "./lib/dates.mjs";
+
+// Re-render at least hourly so the server HTML's "next deadline" stays current;
+// the browser recomputes it from the visitor's clock (in Manila time) on load.
+export const revalidate = 3600;
 
 const TITLE = "Philippine Compliance Calendar | Aarkledger";
 const DESCRIPTION =
-  "Key recurring BIR and SEC filing deadlines for calendar-year taxpayers in the Philippines, month by month, with a note when a statutory due date falls on a weekend.";
+  "Key recurring BIR and SEC filing deadlines for calendar-year taxpayers in the Philippines, month by month, with the next deadline and the working day each due date moves to after weekends and holidays.";
 const URL = "https://aarkledger.com/deadlines";
 
 const SHARE_ALT =
@@ -30,5 +35,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <DeadlinesCalendar />;
+  return <DeadlinesCalendar initialToday={manilaToday()} />;
 }

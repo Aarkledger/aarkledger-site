@@ -5270,6 +5270,137 @@ html:has(.ak-legal) {
   margin-bottom: 6px;
 }
 
+/* Next deadline card, verified line, past rows and holiday list */
+.cal-hero .cal-next {
+  max-width: 640px;
+  margin-top: 28px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid var(--accent-2);
+  border-radius: var(--radius);
+}
+
+.cal-next-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cal-next-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fd38a;
+}
+
+.cal-next-count {
+  font-weight: 800;
+  color: #fff;
+}
+
+.cal-hero .cal-next-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cal-hero .cal-next-date {
+  margin-top: 4px;
+  color: #e6e4e4;
+}
+
+.cal-hero .cal-next-moved {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: #c9c6c6;
+}
+
+.cal-next .cal-tag.bir {
+  background: rgba(74, 156, 48, 0.22);
+  color: #d4f0c8;
+}
+
+.cal-hero .cal-verified {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: #c9c6c6;
+}
+
+.cal-row.is-past {
+  opacity: 0.55;
+}
+
+.cal-holidays {
+  margin-top: 32px;
+  padding: 14px 18px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.cal-holidays summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.cal-holidays ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.cal-holidays li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.cal-holiday-date {
+  min-width: 96px;
+  font-weight: 700;
+}
+
+.cal-holiday-type {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.cal-holiday-name {
+  flex: 1 1 220px;
+}
+
+.cal-holiday-cov {
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+
+.cal-body > span {
+  display: block;
+}
+
+.cal-holiday-type strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cal-weekend.cal-local {
+  color: var(--text-soft);
+}
+
 .cal-disclaimer {
   border-left: 3px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 5%, transparent);
