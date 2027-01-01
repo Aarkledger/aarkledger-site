@@ -794,6 +794,122 @@ html[data-head-surface="light"] .ak-header {
   }
 }
 
+/* 900-1099px: the full bar does not fit on one line, so tighten it and drop one link
+   (it stays in the chapter rail, the menu and the footer). */
+.ak-nav a,
+.ak-header-cta {
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .ak-header-in,
+  .ak-nav {
+    gap: 20px;
+  }
+  .ak-nav .ak-nav-wide {
+    display: none;
+  }
+}
+
+/* header dropdown (Compliance) */
+.ak-dd {
+  position: relative;
+}
+
+.ak-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #cfcccc;
+  cursor: pointer;
+  transition: color var(--t-fast);
+}
+
+.ak-dd-btn:hover,
+.ak-dd.is-open .ak-dd-btn {
+  color: #fff;
+}
+
+.ak-dd-btn svg {
+  transition: transform var(--t-fast);
+}
+
+.ak-dd.is-open .ak-dd-btn svg {
+  transform: rotate(180deg);
+}
+
+.ak-dd-menu {
+  position: absolute;
+  top: 100%;
+  left: -14px;
+  min-width: 200px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--ink);
+  border: 1px solid var(--hair-dark);
+  border-top: 2px solid var(--signal);
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 0s 160ms;
+}
+
+.ak-dd.is-open .ak-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.ak-nav .ak-dd-menu a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ak-nav .ak-dd-menu a:hover,
+.ak-nav .ak-dd-menu a:focus-visible {
+  background: rgba(243, 242, 242, 0.06);
+  color: #fff;
+}
+
+/* mobile sheet: secondary links */
+.ak-sheet-more a {
+  font-size: 1.1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ak-sheet-group-h {
+  display: block;
+  padding: 18px 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-light);
+}
+
+.ak-sheet-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 /* mobile sheet */
 .ak-sheet {
   position: fixed;
