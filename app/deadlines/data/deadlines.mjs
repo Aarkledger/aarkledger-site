@@ -42,5 +42,5 @@ export const DEADLINES = [
   { id: "1702q-q3", agency: "BIR", form: "1702Q", title: "Quarterly ITR (corporations) — Q3", period: "Q3", due: { month: 11, day: 29 }, desc: "BIR Form 1702Q — within 60 days after the close of Q3.", source: null },
 ];
 
-/** Date the list was last checked against official sources; null until verified. */
-export const LAST_VERIFIED = null;
+/** Date Louie signed off the dates (PR 18); null until verified. Source URLs per deadline are still to add. */
+export const LAST_VERIFIED = "2027-01-01";
