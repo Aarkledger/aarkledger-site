@@ -18,6 +18,77 @@ const CHAPTERS = [
 // One name per chapter everywhere: eyebrow, rail, nav, menu and footer.
 const SHEET_LINKS = CHAPTERS;
 
+export const INVESTMENT_URL = "https://investment.aarkledger.com";
+export const METRO_CEBU_URL = "https://compliance.aarkledger.com/metro-cebu";
+
+// The Compliance dropdown, in menu order.
+const COMPLIANCE_LINKS = [
+  [METRO_CEBU_URL, "Metro Cebu", null],
+  ["/deadlines", "Tax Calendar", "PH"],
+];
+
+/** Desktop "Compliance" menu: opens on click, hover or keyboard; closes on Escape or outside click. */
+function ComplianceMenu() {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+  const btnRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        if (btnRef.current) btnRef.current.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div
+      className={`ak-dd${open ? " is-open" : ""}`}
+      ref={wrapRef}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (wrapRef.current && !wrapRef.current.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        className="ak-dd-btn"
+        aria-expanded={open}
+        aria-controls="ak-dd-compliance"
+        ref={btnRef}
+        onClick={() => setOpen((o) => !o)}
+      >
+        Compliance
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+          <path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <ul className="ak-dd-menu" id="ak-dd-compliance">
+        {COMPLIANCE_LINKS.map(([href, label, tag]) => (
+          <li key={href}>
+            <a href={href} onClick={() => setOpen(false)}>
+              {label}
+              {tag && <span className="ak-ph">{tag}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
   const [open, setOpen] = useState(false);
   const [chapter, setChapter] = useState("");
@@ -112,13 +183,12 @@ export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
             <img className="brand-logo" src={logoSrc} alt="Aarkledger" />
           </a>
           <nav className="ak-nav" aria-label="Primary">
-            <a href="#shift" className="ak-link">Why operators</a>
+            <a href="#shift" className="ak-link ak-nav-wide">Why operators</a>
             <a href="#team" className="ak-link">The team</a>
             <a href="#expertise" className="ak-link">Expertise</a>
             <a href="#packages" className="ak-link">Packages</a>
-            <a href="/deadlines" className="ak-link">
-              Tax Calendar <span className="ak-ph">PH</span>
-            </a>
+            <a href={INVESTMENT_URL} className="ak-link">Investment</a>
+            <ComplianceMenu />
           </nav>
           <a href="#contact" className="ak-btn ak-btn--sm ak-header-cta">
             Talk to an operator <ArrowRight size={15} />
@@ -156,11 +226,25 @@ export default function SiteHeader({ logoSrc, email, phone, phoneTel }) {
                 </a>
               </li>
             ))}
+          </ul>
+          <ul className="ak-sheet-list ak-sheet-more" aria-label="More from Aarkledger">
             <li>
-              <a href="/deadlines" onClick={() => close(false)}>
-                <span className="ak-mono">PH</span>
-                Tax Calendar (PH)
+              <a href={INVESTMENT_URL} onClick={() => close(false)}>
+                Investment &amp; PE advisory
               </a>
+            </li>
+            <li className="ak-sheet-group">
+              <span className="ak-sheet-group-h">Compliance</span>
+              <ul>
+                {COMPLIANCE_LINKS.map(([href, label, tag]) => (
+                  <li key={href}>
+                    <a href={href} onClick={() => close(false)}>
+                      {label}
+                      {tag && <span className="ak-ph">{tag}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </li>
           </ul>
           <a href="#contact" className="ak-btn ak-btn--block" onClick={() => close(false)}>

@@ -29,6 +29,8 @@ export default function SiteFooter({ logoSrc, email, corpEmail, phone, phoneTel,
           </nav>
           <nav className="ak-footer-col" aria-label="Resources">
             <span className="ak-footer-h">Resources</span>
+            <a href="https://investment.aarkledger.com">Investment &amp; PE advisory</a>
+            <a href="https://compliance.aarkledger.com/metro-cebu">Metro Cebu compliance</a>
             <a href="/deadlines">Tax Calendar</a>
             <a href="/privacy">Privacy Notice</a>
             <a href="/privacy#request">Request data deletion</a>
