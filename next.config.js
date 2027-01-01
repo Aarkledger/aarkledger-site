@@ -28,10 +28,48 @@ const securityHeaders = [
   { key: "Content-Security-Policy-Report-Only", value: csp },
 ];
 
+// Subdomains served by this same app. Each maps a public path on its host to an
+// app route (investment.aarkledger.com/ -> /investment). Every other page path
+// on those hosts redirects to the main site, so no page is served on two hosts.
+// Build assets, icons, share images and robots.txt are served on all of them.
+const SUBSITES = [
+  { host: "investment.aarkledger.com", pages: [["/", "/investment"]] },
+  // "/" forwards to the only region for now; temporary, so a hub can replace it later.
+  { host: "compliance.aarkledger.com", pages: [["/metro-cebu", "/compliance/metro-cebu"]], home: "/metro-cebu" },
+];
+const ASSETS = "_next/|favicon\\.ico$|site-icon|icon|apple-icon|opengraph-image|twitter-image|robots\\.txt$";
+const onHost = (host) => [{ type: "host", value: host }];
+const escape = (path) => path.slice(1).replace(/[-/]/g, "\\$&");
+
 const nextConfig = {
   reactStrictMode: true,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return SUBSITES.flatMap(({ host, pages, home }) => {
+      const has = onHost(host);
+      const keep = pages.filter(([pub]) => pub !== "/").map(([pub]) => `${escape(pub)}$`);
+      return [
+        ...(home ? [{ source: "/", has, destination: home, permanent: false }] : []),
+        // The internal route itself, e.g. /investment, goes to its public path.
+        ...pages.map(([pub, route]) => ({ source: route, has, destination: pub, permanent: true })),
+        {
+          source: `/:path((?!${[ASSETS, ...keep].join("|")}).+)`,
+          has,
+          destination: "https://aarkledger.com/:path",
+          permanent: true,
+        },
+      ];
+    });
+  },
+  async rewrites() {
+    // beforeFiles: checked before app routes, so "/" maps here rather than to the home page.
+    return {
+      beforeFiles: SUBSITES.flatMap(({ host, pages }) =>
+        pages.map(([pub, route]) => ({ source: pub, has: onHost(host), destination: route })),
+      ),
+    };
   },
 };
 

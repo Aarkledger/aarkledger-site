@@ -4851,6 +4851,236 @@ html:has(.ak-legal) {
   }
 }
 
+/* ===== Investment & PE advisory (investment.aarkledger.com) ===== */
+.ak-inv section {
+  padding: 0; /* override the legacy global `section { padding }` */
+}
+
+.ak-inv-band {
+  position: relative;
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+.ak-inv-hero {
+  max-width: 880px;
+  padding-top: clamp(48px, 8vw, 104px);
+}
+
+.ak-inv-h1 {
+  margin-top: 16px;
+  text-wrap: balance;
+}
+
+.ak-inv-lead {
+  margin-top: 20px;
+  max-width: 62ch;
+}
+
+.ak-inv-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 32px;
+}
+
+.ak-inv-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  list-style: none;
+  margin-top: 36px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: var(--on-dark-soft);
+}
+
+.ak-inv-facts li {
+  border-left: 2px solid var(--green-light);
+  padding-left: 12px;
+}
+
+/* the investment cycle, drawn as one ledger line */
+.ak-inv-stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin-top: clamp(48px, 7vw, 80px);
+  padding: 0;
+}
+
+.ak-inv-stages::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green-light), var(--signal));
+}
+
+.ak-inv-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 12px 0 0;
+}
+
+.ak-inv-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--signal);
+}
+
+.ak-inv-stage-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--green-light);
+}
+
+.ak-inv-stage-label {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 700;
+  color: var(--on-dark);
+}
+
+.ak-inv-stage-note {
+  font-size: 0.88rem;
+  color: var(--on-dark-soft);
+}
+
+.ak-inv-main {
+  position: relative;
+  padding-block: clamp(56px, 8vw, 112px);
+}
+
+.ak-inv-main:focus {
+  outline: none;
+}
+
+.ak-inv-work + .ak-inv-work {
+  margin-top: clamp(56px, 8vw, 104px);
+}
+
+.ak-inv-work-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 56px;
+  margin-top: 28px;
+}
+
+@media (min-width: 960px) {
+  .ak-inv-work-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+.ak-inv-intro {
+  margin-top: 16px;
+  max-width: 52ch;
+}
+
+.ak-inv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.ak-inv-list li {
+  position: relative;
+  padding: 14px 0 14px 28px;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.ak-inv-list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1.15em;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  transform: rotate(-45deg);
+}
+
+.ak-inv-outcome {
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ak-inv-terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+}
+
+.ak-inv-term {
+  padding: 20px 22px;
+  background: var(--bg-card, #fff);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.ak-inv-term dt {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.ak-inv-term dd {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.ak-inv .ak-inv-contact {
+  padding-block: clamp(64px, 9vw, 120px);
+}
+
+.ak-inv-contact .ak-h2 {
+  margin-top: 24px;
+}
+
+.ak-inv-micro {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--on-dark-mute);
+}
+
+.ak-inv-micro a {
+  color: var(--on-dark-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 759px) {
+  .ak-inv-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+  .ak-inv-terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- PH compliance calendar (standalone page) ---------- */
 .cal-page {
   min-height: 100vh;
