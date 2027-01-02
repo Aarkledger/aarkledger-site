@@ -17,7 +17,6 @@ import LifecycleChart from "./components/LifecycleChart";
 import OperatorDiff from "./components/OperatorDiff";
 import BoardSchematic from "./components/BoardSchematic";
 import GraticuleGlobe from "./components/GraticuleGlobe";
-import ErpConsole from "./components/ErpConsole";
 import RhythmDial from "./components/RhythmDial";
 import ScopeMeter from "./components/ScopeMeter";
 import { ArrowDown, ArrowRight, Check, FN_ICONS, Plus } from "./components/icons";
@@ -152,8 +151,17 @@ const ERPS = [
     work: ["Migration from QuickBooks Online or Xero", "User training", "Regular health checks"],
   },
 ];
-/* One service vocabulary, used by the ERP cards, the console pipeline and its status line. */
+/* One service vocabulary for the "On every platform" line. */
 const ERP_SERVICES = ["Implement", "Configure", "Migrate", "Train", "Health check", "Maintain"];
+// Where a client comes in on their ERP, and what Aarkledger does at each stage.
+const ERP_PATH = [
+  ["Implement", "A new ERP set up on a clean chart of accounts and configured around how the business actually runs."],
+  ["Migrate", "Moved from QuickBooks Online, Xero or a legacy ledger, with opening balances tied out before go-live."],
+  ["Stabilize", "A live system with a broken set-up: defects fixed, configuration corrected and health checks run."],
+  ["Run", "Day-to-day finance on the system: the close, reconciliations and reporting, with users trained to run it."],
+  ["Scale", "New entities, subsidiaries and revenue streams configured, and consolidation built in as the group grows."],
+];
+
 const ALSO = ["QuickBooks Online", "Xero", "Zoho Books", "Sage", "Odoo"];
 
 const SPECIALISMS = [
@@ -399,7 +407,6 @@ export default function Home() {
   useStoryEngine();
 
   const [form, setForm] = useState({ name: "", company: "", message: "", interest: "" });
-  const [erp, setErp] = useState(0);
   const [faq, setFaq] = useState(-1);
   // Accordions render open on the server (readable without JS) and collapse after mount.
   const [mounted, setMounted] = useState(false);
@@ -530,7 +537,14 @@ export default function Home() {
             <div className="ak-hero-grid">
               <div className="ak-hero-copy">
                 <h2 className="ak-h2" data-reveal="lines">
-                  <Line>The consultants left.</Line> <Line>The books still don&apos;t reconcile.</Line>
+                  <Line>
+                    <span className="ak-h2-soft">Looking to grow?</span>
+                  </Line>{" "}
+                  <Line>Your finance systems can&apos;t keep up.</Line>{" "}
+                  <Line>
+                    <span className="ak-h2-soft">Looking to exit?</span>
+                  </Line>{" "}
+                  <Line>Your books don&apos;t tie out.</Line>
                 </h2>
                 <p className="ak-lead" data-reveal="" style={{ "--i": 2 }}>
                   Bank and intercompany accounts that never tie out. A month-end close that drags into the third week.
@@ -538,8 +552,9 @@ export default function Home() {
                   numbers nobody quite trusts.
                 </p>
                 <p className="ak-body ak-body--dark" data-reveal="" style={{ "--i": 3 }}>
-                  Each consultant delivered a diagnosis and a deck. Nobody stayed to fix the ledger, so the defects
-                  stayed in your finance system, and in every number it produces. You can&apos;t scale on books you
+                  Growth multiplies every gap: more entities, more transactions, more filings, on systems that were
+                  never built for them. A sale exposes them: buyers test every balance in due diligence, and what
+                  doesn&apos;t reconcile costs you in the valuation. You can&apos;t scale, or sell, on books you
                   can&apos;t trust.
                 </p>
                 <div className="ak-ctas" data-reveal="" style={{ "--i": 4 }}>
@@ -606,15 +621,17 @@ export default function Home() {
             <Rule>04 · The team</Rule>
             <div className="ak-head ak-head--7">
               <h2 className="ak-h2" data-reveal="lines">
-                <Line>Meet Aarkledger:</Line> <Line>the finance team that</Line> <Line>works from the inside.</Line>
+                <Line>Operators who have</Line> <Line>run the function,</Line> <Line>not just advised on it.</Line>
               </h2>
               <p className="ak-lead" data-reveal="">
-                On paper, Aarkledger is a boutique financial consultancy and ERP solutions advisory. In practice, it works
-                like your in-house finance team.
+                Every engagement is staffed with operators: accountants, tax and compliance specialists, FP&amp;A
+                analysts, payroll specialists, corporate compliance specialists and ERP engineers who have run ledgers,
+                closes and filings themselves.
               </p>
               <p className="ak-body ak-body--dark" data-reveal="">
-                In your systems, to your calendar and against your deadlines, accountable for outcomes alongside you.
-                One team covers the whole function, from the ledger to the ERP, so nothing falls between providers.
+                Together they form a complete finance team, built into your business: in your systems, to your
+                calendar and against your deadlines, accountable for outcomes alongside you. One team covers the whole
+                function, from the ledger to the ERP, so nothing falls between providers.
               </p>
             </div>
 
@@ -709,12 +726,10 @@ export default function Home() {
             <div className="ak-erps">
               {ERPS.map((e, i) => (
                 <article
-                  className={`ak-card ak-erp${erp === i ? " is-linked" : ""}`}
+                  className="ak-card ak-erp"
                   key={e.code}
                   data-reveal=""
                   style={{ "--i": i }}
-                  onMouseEnter={() => setErp(i)}
-                  onFocusCapture={() => setErp(i)}
                 >
                   <span className="ak-code">{e.code}</span>
                   <h3 className="ak-erp-name">{e.name}</h3>
@@ -742,7 +757,25 @@ export default function Home() {
               ))}
             </div>
 
-            <ErpConsole active={erp} onChange={setErp} steps={ERP_SERVICES} />
+            <div className="ak-erppath" data-reveal="">
+              <div className="ak-erppath-head">
+                <span className="ak-label">Where you come in</span>
+                <h3 className="ak-h3">Wherever the ERP is today.</h3>
+                <p className="ak-body">
+                  Start at any stage. The same team stays on after go-live, so the system keeps working the way it was
+                  designed.
+                </p>
+              </div>
+              <ol className="ak-erppath-list">
+                {ERP_PATH.map(([t, d], i) => (
+                  <li key={t} className="ak-erppath-step">
+                    <span className="ak-erppath-n">{String(i + 1).padStart(2, "0")}</span>
+                    <h4 className="ak-erppath-t">{t}</h4>
+                    <p>{d}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
             <div className="ak-also" data-reveal="">
               <span className="ak-label">Also hands-on with</span>

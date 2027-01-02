@@ -3,12 +3,13 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion, watchActive } from "./useStoryEngine";
 
-const CONSULTANTS = ["Consultant 01", "Consultant 02", "Consultant 03"];
+// Who flags each open issue. It keeps changing while the owner column stays empty.
+const FLAGGERS = ["Auditor", "Diligence", "Board"];
 const OWNER = "Aarkledger";
 
 /**
  * Illustrative "open issues" register. In the hook (resolved=false) the
- * "last touched by" column keeps cycling through consultants while the owner
+ * "flagged by" column keeps cycling (auditor, diligence, board) while the owner
  * stays empty. In the closing bookend (resolved) the owner column is filled
  * with "Aarkledger" and the status flips to OWNED. Only owner/status change.
  */
@@ -44,16 +45,16 @@ export default function IssueRegister({ issues, resolved = false }) {
     };
 
     if (!resolved) {
-      /* ---------------- Hook: consultants keep cycling ---------------- */
+      /* ---------------- Hook: the flaggers keep cycling ---------------- */
       if (reduced) {
-        touched.forEach((t) => t && (t.textContent = CONSULTANTS[2]));
+        touched.forEach((t) => t && (t.textContent = FLAGGERS[2]));
         return undefined;
       }
       const idx = rows.map(() => 0);
       const cycleRow = (i) => {
         const el = touched[i];
         if (!el) return;
-        const next = (idx[i] + 1) % CONSULTANTS.length;
+        const next = (idx[i] + 1) % FLAGGERS.length;
         let txt = el.textContent;
         const del = () => {
           if (txt.length) {
@@ -64,7 +65,7 @@ export default function IssueRegister({ issues, resolved = false }) {
             type(0);
           }
         };
-        const target = CONSULTANTS[next];
+        const target = FLAGGERS[next];
         const type = (n) => {
           el.textContent = target.slice(0, n) || " ";
           if (n < target.length) later(() => type(n + 1), 30);
@@ -78,7 +79,7 @@ export default function IssueRegister({ issues, resolved = false }) {
       const start = () => rows.forEach((_, i) => later(() => cycleRow(i), 2600 + i * 400));
       const stop = () => {
         clearAll();
-        touched.forEach((t, i) => t && (t.textContent = CONSULTANTS[idx[i]]));
+        touched.forEach((t, i) => t && (t.textContent = FLAGGERS[idx[i]]));
       };
       const off = watchActive(root, (v) => (v ? start() : stop()), "0px");
       return () => {
@@ -175,7 +176,7 @@ export default function IssueRegister({ issues, resolved = false }) {
       <div role="table" aria-label="Illustrative open issues register" className="ak-reg-table">
         <div role="row" className="ak-reg-row ak-reg-row--head">
           <span role="columnheader" className="ak-reg-c-issue">Issue</span>
-          <span role="columnheader" className="ak-reg-c-touched">Last touched by</span>
+          <span role="columnheader" className="ak-reg-c-touched">Flagged by</span>
           <span role="columnheader" className="ak-reg-c-owner">Owner</span>
           <span role="columnheader" className="ak-reg-c-status">Status</span>
         </div>
@@ -188,8 +189,8 @@ export default function IssueRegister({ issues, resolved = false }) {
             style={{ "--i": i }}
           >
             <span role="cell" className="ak-reg-c-issue">{it}</span>
-            <span role="cell" className="ak-reg-c-touched" data-label="Last touched by">
-              <span data-touched="">{resolved ? CONSULTANTS[2] : CONSULTANTS[0]}</span>
+            <span role="cell" className="ak-reg-c-touched" data-label="Flagged by">
+              <span data-touched="">{resolved ? FLAGGERS[2] : FLAGGERS[0]}</span>
             </span>
             <span role="cell" className="ak-reg-c-owner" data-label="Owner">
               <span className={`ak-reg-owner${resolved ? " is-typed" : ""}`}>
