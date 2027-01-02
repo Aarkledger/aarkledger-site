@@ -1900,7 +1900,12 @@ html.ak-motion .ak-diff-row.is-on .ak-diff-p .ak-diff-txt {
 
 .ak-board-box {
   position: relative;
-  aspect-ratio: 15 / 8;
+  aspect-ratio: 30 / 13; /* viewBox 1200 x 520 */
+  /* Never taller than the screen leaves room for: the header, the detail panel
+     and the caption (about 280px together), so the whole board reads in one view. */
+  max-width: max(760px, calc((100svh - 280px) * 30 / 13));
+  margin-inline: auto;
+  container-type: inline-size;
 }
 
 .ak-board-glow {
@@ -1980,7 +1985,6 @@ html.ak-motion .ak-pulse {
 .ak-chip {
   position: absolute;
   width: 18.333%;
-  height: 10%;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2034,7 +2038,7 @@ html.ak-motion .ak-pulse {
 .ak-chip-label {
   display: block;
   font-weight: 600;
-  font-size: clamp(12px, 1.2vw, 15px);
+  font-size: clamp(12px, 1.3cqw, 15px);
   line-height: 1.2;
 }
 
@@ -2043,12 +2047,12 @@ html.ak-motion .ak-pulse {
   grid-template-columns: 88px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
-  margin-top: 20px;
-  padding: 24px;
+  margin-top: 16px;
+  padding: 20px 24px;
   background: var(--charcoal);
   border: 1px solid var(--hair-dark);
   border-radius: var(--radius);
-  min-height: 124px;
+  min-height: 108px;
 }
 
 .ak-board-detail-code {
@@ -2079,7 +2083,7 @@ html.ak-motion .ak-pulse {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--on-dark-mute);
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 /* mobile bus */
