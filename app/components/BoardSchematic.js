@@ -4,8 +4,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion, watchActive } from "./useStoryEngine";
 import { FN_ICONS, Plus } from "./icons";
 
-const LEFT_Y = [80, 210, 340, 470];
-const RIGHT_Y = [130, 290, 450];
+// Board geometry, in viewBox units (W x H). Shorter than it is wide so the board,
+// its detail panel and caption fit one laptop screen.
+const W = 1200;
+const H = 520;
+const LEFT_Y = [70, 170, 270, 370];
+const RIGHT_Y = [95, 220, 345];
+const CORE = { x: 480, y: 185, w: 240, h: 150 };
+// Where each trace enters the core: kept clear of the chip exits (chip y + 32),
+// so no two parallel segments run almost on top of each other.
+const LEFT_IN = [222, 250, 278, 320];
+const RIGHT_IN = [215, 284, 320];
 
 /** Orthogonal polyline with rounded (quadratic) corners. */
 function orthoPath(points, r = 8) {
@@ -34,8 +43,8 @@ function buildTraces() {
     const pts = [
       [290, y + 32],
       [330 + i * 30, y + 32],
-      [330 + i * 30, 265 + i * 30],
-      [480, 265 + i * 30],
+      [330 + i * 30, LEFT_IN[i]],
+      [CORE.x, LEFT_IN[i]],
     ];
     out.push({ d: orthoPath(pts), vias: [pts[1], pts[2]], chip: { x: 70, y } });
   });
@@ -43,8 +52,8 @@ function buildTraces() {
     const pts = [
       [910, y + 32],
       [870 - j * 30, y + 32],
-      [870 - j * 30, 275 + j * 45],
-      [720, 275 + j * 45],
+      [870 - j * 30, RIGHT_IN[j]],
+      [CORE.x + CORE.w, RIGHT_IN[j]],
     ];
     out.push({ d: orthoPath(pts), vias: [pts[1], pts[2]], chip: { x: 910, y } });
   });
@@ -99,13 +108,13 @@ export default function BoardSchematic({ functions }) {
       <div className="ak-board">
         <div className="ak-board-box">
           <span className="ak-board-glow" aria-hidden="true" />
-          <svg viewBox="0 0 1200 640" className="ak-board-svg" aria-hidden="true" focusable="false">
-            <rect x="20" y="20" width="1160" height="600" rx="14" fill="none" stroke="rgba(243,242,242,.12)" />
+          <svg viewBox={`0 0 ${W} ${H}`} className="ak-board-svg" aria-hidden="true" focusable="false">
+            <rect x="20" y="20" width={W - 40} height={H - 40} rx="14" fill="none" stroke="rgba(243,242,242,.12)" />
             {[
               [64, 64],
               [1136, 64],
-              [64, 576],
-              [1136, 576],
+              [64, H - 64],
+              [1136, H - 64],
             ].map(([x, y]) => (
               <g key={`${x}-${y}`}>
                 <circle cx={x} cy={y} r="6" fill="none" stroke="rgba(243,242,242,.18)" strokeWidth="1.5" />
@@ -115,7 +124,7 @@ export default function BoardSchematic({ functions }) {
             <text x="88" y="56" className="ak-silk">
               YOUR BUSINESS · REV A
             </text>
-            <text x="1112" y="600" className="ak-silk" textAnchor="end">
+            <text x="1112" y={H - 40} className="ak-silk" textAnchor="end">
               AL-BUS · 07 FUNCTIONS
             </text>
 
@@ -169,17 +178,17 @@ export default function BoardSchematic({ functions }) {
             })}
 
             {/* core */}
-            <rect x="480" y="245" width="240" height="150" rx="8" fill="#201e1d" stroke="#4a9c30" strokeWidth="1.5" />
+            <rect x={CORE.x} y={CORE.y} width={CORE.w} height={CORE.h} rx="8" fill="#201e1d" stroke="#4a9c30" strokeWidth="1.5" />
             {Array.from({ length: 12 }, (_, k) => (
               <g key={k}>
-                <rect x={492 + k * 18.5} y="237" width="4" height="8" fill="rgba(243,242,242,.2)" />
-                <rect x={492 + k * 18.5} y="395" width="4" height="8" fill="rgba(243,242,242,.2)" />
+                <rect x={CORE.x + 12 + k * 18.5} y={CORE.y - 8} width="4" height="8" fill="rgba(243,242,242,.2)" />
+                <rect x={CORE.x + 12 + k * 18.5} y={CORE.y + CORE.h} width="4" height="8" fill="rgba(243,242,242,.2)" />
               </g>
             ))}
-            <text x="600" y="316" textAnchor="middle" className="ak-core-label">
+            <text x="600" y={CORE.y + 71} textAnchor="middle" className="ak-core-label">
               YOUR OPERATIONS
             </text>
-            <text x="600" y="340" textAnchor="middle" className="ak-silk">
+            <text x="600" y={CORE.y + 95} textAnchor="middle" className="ak-silk">
               {`ACTIVE · ${f.code}`}
             </text>
           </svg>
@@ -192,8 +201,9 @@ export default function BoardSchematic({ functions }) {
                 key={fn.code}
                 className={`ak-chip${i === active ? " is-active" : ""}`}
                 style={{
-                  left: `${(t.chip.x / 1200) * 100}%`,
-                  top: `${(t.chip.y / 640) * 100}%`,
+                  left: `${(t.chip.x / W) * 100}%`,
+                  top: `${(t.chip.y / H) * 100}%`,
+                  height: `${(64 / H) * 100}%`,
                 }}
                 aria-pressed={i === active}
                 aria-describedby="ak-board-detail"
